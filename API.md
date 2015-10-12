@@ -193,7 +193,7 @@ passed to [`Type.fromSchema`](#typefromschemaobj-opts).
 ##### `type.getFingerprint(algorithm)`
 
 + `algorithm` {String} Algorithm used to generate the schema's [fingerprint][].
-  Defaults to `md5`.
+  Defaults to `md5`. In the browser, only `md5` is supported.
 
 
 ##### `Type.__reset(size)`
