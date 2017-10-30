@@ -278,19 +278,17 @@ messages over stateless connections, for example HTTP:
 ```javascript
 const http = require('http');
 
-// Each HTTP request/response will correspond to a single API call.
-http.createServer()
-  .on('request', function (req, res) {
-    server.createChannel(function (cb) { cb(null, res); return req; });
-  })
-  .listen(8080);
+// An HTTP server and its corresponding channel.
+const httpServer = http.createServer();
+server.createChannel(httpServer.on.bind(httpServer, 'request'));
+httpServer.listen(8080);
 
-// Similarly, an HTTP client:
-const client = service.createClient({transport: function (cb) {
+// Similarly, an HTTP client channel:
+client.createChannel(function (cb) {
   return http.request({method: 'POST', port: 8080})
-    .on('response', function (res) { cb(null, err); })
+    .on('response', function (res) { cb(null, res); })
     .on('error', cb);
-}});
+});
 ```
 
 
