@@ -237,11 +237,13 @@ The simplest way to call our service is use an in-memory client, passing in our
 `server` above as option to `service.createClient`:
 
 ```javascript
-const client = service.createClient({server});
+// Create the in-memory client (we enable buffering to avoid having to wait
+// on the client's `'channel'` event before sending messages).
+const client = service.createClient({buffering: true, server});
 
-// We first send a request to create an alias.
+// We can now send a request to create an alias...
 client.createAlias('hn', 'https://news.ycombinator.com/', function (err) {
-  // Which we can now expand.
+  // ...which can afterwards be expanded.
   client.expandAlias('hn', function (err, url) {
     console.log(`hn is currently aliased to ${url}`);
   });
