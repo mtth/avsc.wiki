@@ -6,8 +6,6 @@
   - [What is Avro?](#what-is-avro)
   - [Why JavaScript?](#why-javascript)
 - [Browser support](#browser-support)
-  - [Compatibility table](#compatibility-table)
-  - [Distributions](#distributions)
 
 <!-- END doctoc generated TOC please keep comment here to allow auto update -->
 
@@ -50,15 +48,6 @@ lets us generate optimized code for each data type. This lets us be often
 
 
 # Browser support
-
-## Compatibility table
-
-`avsc` is tested against a variety of browsers using [Sauce Labs][saucelabs].
-
-[![Browser compatibility table](https://saucelabs.com/browser-matrix/mtth.svg)](https://saucelabs.com/u/buffer)
-
-
-## Distributions
 
 `avsc` comes in multiple flavors to help minimize code size. Depending on which
 module you `require`, you will get a different distribution:
