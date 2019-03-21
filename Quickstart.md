@@ -263,7 +263,10 @@ net.createServer()
   .listen(24950);
 
 // And create a matching client:
-const client = service.createClient({transport: net.connect(24950)});
+const client = service.createClient({
+  buffering: true,
+  transport: net.connect(24950),
+});
 ```
 
 Note that RPC calls messages are always sent asynchronously and in parallel:
@@ -288,11 +291,14 @@ http.createServer()
   .listen(8080);
 
 // Similarly, an HTTP client:
-const client = service.createClient({transport: function (cb) {
-  return http.request({method: 'POST', port: 8080})
-    .on('response', function (res) { cb(null, res); })
-    .on('error', cb);
-}});
+const client = service.createClient({
+  buffering: true,
+  transport: function (cb) {
+    return http.request({method: 'POST', port: 8080})
+      .on('response', function (res) { cb(null, res); })
+      .on('error', cb);
+  },
+});
 ```
 
 
