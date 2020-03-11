@@ -182,8 +182,30 @@ There are multiple JavaScript libraries to represent 64-bit integers, with
 different characteristics (e.g. some are faster but do not run in the browser).
 Rather than tie us to any particular one, `avsc` lets us choose the most
 adequate with [`LongType.__with`](Api#longtype__withmethods-nounpack). Below
-are a few sample implementations for popular libraries (refer to the API
+are a few sample implementations for popular choices (refer to the API
 documentation for details on each option):
+
++ [`BigInt`](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/BigInt)
+
+  ```javascript
+  const mask = (1n << 32n) - 1n;
+
+  const longType = avro.types.LongType.__with({
+    fromBuffer: (buf) => {
+      return BigInt(buf.readInt32LE()) + (BigInt(buf.readInt32LE(4)) << 32n);
+    },
+    toBuffer: (n) => {
+      const buf = Buffer.alloc(8);
+      buf.writeInt32LE(Number(n & mask));
+      buf.writeInt32LE(Number(n >>> 32n), 4);
+      return buf;
+    },
+    fromJSON: BigInt,
+    toJSON: Number,
+    isValid: (n) => typeof n == 'bigint',
+    compare: (n1, n2) => n1 === n2 ? 0 : (n1 < n2 ? -1 : 1);
+  });
+  ```
 
 + [`long`](https://www.npmjs.com/package/long):
 
@@ -201,9 +223,9 @@ documentation for details on each option):
       return buf;
     },
     fromJSON: Long.fromValue,
-    toJSON: (n) => { return +n; },
+    toJSON: (n) => +n,
     isValid: Long.isLong,
-    compare: (n1, n2) => { return n1.compare(n2); }
+    compare: (n1, n2) => n1.compare(n2)
   });
   ```
 
@@ -213,12 +235,12 @@ documentation for details on each option):
   const Long = require('int64-native');
 
   const longType = avro.types.LongType.__with({
-    fromBuffer: (buf) => { return new Long('0x' + buf.toString('hex')); },
-    toBuffer: (n) => { return Buffer.from(n.toString().slice(2), 'hex'); },
-    fromJSON: (obj) => { return new Long(obj); },
-    toJSON: (n) => { return +n; },
-    isValid: (n) => { return n instanceof Long; },
-    compare: (n1, n2) => { return n1.compare(n2); }
+    fromBuffer: (buf) => new Long('0x' + buf.toString('hex')),
+    toBuffer: (n) => Buffer.from(n.toString().slice(2), 'hex'),
+    fromJSON: (obj) => new Long(obj),
+    toJSON: (n) => +n,
+    isValid: (n) => n instanceof Long,
+    compare: (n1, n2) => n1.compare(n2)
   });
   ```
 
