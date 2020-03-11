@@ -189,19 +189,16 @@ documentation for details on each option):
 
   ```javascript
   const longType = avro.types.LongType.__with({
-    fromBuffer: (buf) => {
-      return BigInt(buf.readInt32LE()) + (BigInt(buf.readInt32LE(4)) << 32n);
-    },
+    fromBuffer: (buf) => buf.readBigInt64LE(),
     toBuffer: (n) => {
       const buf = Buffer.alloc(8);
-      buf.writeInt32LE(Number(n & ((1n << 32n) - 1n)));
-      buf.writeInt32LE(Number(n >>> 32n), 4);
+      buf.writeBigInt64LE(n);
       return buf;
     },
     fromJSON: BigInt,
     toJSON: Number,
     isValid: (n) => typeof n == 'bigint',
-    compare: (n1, n2) => n1 === n2 ? 0 : (n1 < n2 ? -1 : 1);
+    compare: (n1, n2) => { return n1 === n2 ? 0 : (n1 < n2 ? -1 : 1); }
   });
   ```
 
