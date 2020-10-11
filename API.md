@@ -201,6 +201,9 @@ factory methods described below.
     anonymous types are supported; they behave exactly like their named
     equivalent except that they cannot be referenced, can be resolved by any
     compatible type, and use the type's `typeName` as union branch.
+  + `omitRecordMethods` {Boolean} Omit convenience methods on generated records.
+    See https://github.com/mtth/avsc/wiki/API#typerecordconstructor for the list
+    of default methods.
   + `registry` {Object} Registry of predefined type names. This can for example
     be used to override the types used for primitives or to split a schema
     declaration over multiple files.
