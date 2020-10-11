@@ -742,7 +742,7 @@ The `Record` prototype also exposes a few convenience methods described below
 
 ##### `Record.type`
 
-Convenience class method to get the record's type.
+Convenience class property to get the record's type.
 
 ##### `record.clone([opts])`
 
