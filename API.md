@@ -423,7 +423,9 @@ returns the new (non-negative) offset, otherwise returns `-N` where `N` is the
 
 + `any` {...} Any object.
 
-Check whether two types are equal (i.e. have the same canonical schema).
+Check whether two types are equal (i.e. have the same canonical schema). Note
+that this does not necessarily guarantee that de/encodings of two equal types
+are identical. They can for example differ due to defaults or logical types.
 
 ### `type.fingerprint([algorithm])`
 
