@@ -19,7 +19,7 @@
     - [`type.decode(buf, [pos,] [resolver])`](#typedecodebuf-pos-resolver)
     - [`type.doc`](#typedoc)
     - [`type.encode(val, buf, [pos])`](#typeencodeval-buf-pos)
-    - [`type.equals(any)`](#typeequalsany)
+    - [`type.equals(any, [opts])`](#typeequalsany-opts)
     - [`type.fingerprint([algorithm])`](#typefingerprintalgorithm)
     - [`type.fromBuffer(buf, [resolver,] [noCheck])`](#typefrombufferbuf-resolver-nocheck)
     - [`type.fromString(str)`](#typefromstringstr)
@@ -419,12 +419,15 @@ Encode a value into an existing buffer. If enough space was available in `buf`,
 returns the new (non-negative) offset, otherwise returns `-N` where `N` is the
 (positive) number of bytes by which the buffer was short.
 
-### `type.equals(any)`
+### `type.equals(any, [opts])`
 
 + `any` {...} Any object.
++ `opts` {Object} Options:
+  + `strict` {Boolean} Also check non-canonical attributes (e.g. defaults and
+    logical type attributes).
 
 Check whether two types are equal (i.e. have the same canonical schema). Note
-that this does not necessarily guarantee that de/encodings of two equal types
+that by default this does not guarantee that de/encodings of two equal types
 are identical. They can for example differ due to defaults or logical types.
 
 ### `type.fingerprint([algorithm])`
