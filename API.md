@@ -15,7 +15,7 @@
     - [`type.clone(val, [opts])`](#typecloneval-opts)
     - [`type.compare(val1, val2)`](#typecompareval1-val2)
     - [`type.compareBuffers(buf1, buf2)`](#typecomparebuffersbuf1-buf2)
-    - [`type.createResolver(writerType)`](#typecreateresolverwritertype)
+    - [`type.createResolver(writerType, [opts])`](#typecreateresolverwritertype-opts)
     - [`type.decode(buf, [pos,] [resolver])`](#typedecodebuf-pos-resolver)
     - [`type.doc`](#typedoc)
     - [`type.encode(val, buf, [pos])`](#typeencodeval-buf-pos)
@@ -328,9 +328,13 @@ otherwise. Comparing invalid values is undefined behavior.
 Similar to [`compare`](#typecompareval1-val2), but doesn't require decoding
 values.
 
-### `type.createResolver(writerType)`
+### `type.createResolver(writerType, [opts])`
 
 + `writerType` {Type} Writer type.
++ `opts` {Object} Options:
+  + `ignoreNamespaces` {Boolean} Ignore namespaces for the purpose of name
+    resolution. For example when set, a record named `foo.One` can be
+    resolved into `bar.One`.
 
 Create a resolver that can be be passed to the `type`'s
 [`decode`](#typedecodebuf-pos-resolver) and
