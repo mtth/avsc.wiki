@@ -910,7 +910,7 @@ returned. *Not available in the browser.*
 
 A duplex stream which decodes bytes coming from on Avro object container file.
 
-Sample use of the `codecs` option to decode a Snappy encoded file using
+Sample use of the `codecs` option to decode a deflate encoded file using
 [snappy](https://www.npmjs.com/package/snappy) (note [checksum
 handling](https://avro.apache.org/docs/1.8.0/spec.html#snappy)):
 
@@ -920,22 +920,19 @@ const snappy = require('snappy');
 
 const blockDecoder = new avro.streams.BlockDecoder({
   codecs: {
-    snappy: function (buf, cb) {
+    snappy: (buf, cb) => {
       // Avro appends checksums to compressed blocks.
       const len = buf.length;
       const checksum = buf.slice(len - 4, len);
-      snappy.uncompress(buf.slice(0, len - 4), function (err, inflated) {
-        if (err) {
-          cb(err);
-          return;
-        }
-        if (!checksum.equals(crc32(inflated))) {
-          // We make sure that the checksum matches.
-          cb(new Error('invalid checksum'));
-          return;
-        }
-        cb(null, inflated);
-      });
+      snappy.uncompress(buf.slice(0, len - 4))
+        .then((inflated) => {
+          if (!checksum.equals(crc32(inflated))) {
+            // We make sure that the checksum matches.
+            throw new Error('invalid checksum');
+          }
+          cb(null, inflated);
+        })
+        .catch(cb);
     }
   }
 });
