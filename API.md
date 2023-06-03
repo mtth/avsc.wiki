@@ -923,12 +923,13 @@ const blockDecoder = new avro.streams.BlockDecoder({
     snappy: (buf, cb) => {
       // Avro appends checksums to compressed blocks.
       const len = buf.length;
-      const checksum = buf.slice(len - 4, len);
-      snappy.uncompress(buf.slice(0, len - 4))
+      const checksum = buf.subarray(len - 4, len);
+      snappy.uncompress(buf.subarray(0, len - 4))
         .then((inflated) => {
           if (!checksum.equals(crc32(inflated))) {
             // We make sure that the checksum matches.
-            throw new Error('invalid checksum');
+            cb(new Error('invalid checksum'));
+            return;
           }
           cb(null, inflated);
         })
@@ -1008,16 +1009,14 @@ const blockEncoder = new avro.streams.BlockEncoder(someType, {
     snappy: function (buf, cb) {
       // Avro requires appending checksums to compressed blocks.
       const checksum = crc32(buf);
-      snappy.compress(buf, function (err, deflated) {
-        if (err) {
-          cb(err);
-          return;
-        }
-        const block = Buffer.alloc(deflated.length + 4);
-        deflated.copy(block);
-        checksum.copy(block, deflated.length);
-        cb(null, block);
-      });
+      snappy.compress(buf)
+        .then((deflated) => {
+          const block = Buffer.alloc(deflated.length + 4);
+          deflated.copy(block);
+          checksum.copy(block, deflated.length);
+          cb(null, block);
+        })
+        .catch(cb);
     }
   }
 });
